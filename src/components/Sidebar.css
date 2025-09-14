@@ -1,0 +1,106 @@
+/* Sidebar Container */
+.sidebar {
+  width: 250px;
+  background: #005F8F; /* Ocean Blue */
+  padding: 2rem 1rem;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000; /* Ensure it's above other content */
+  transform: translateX(-100%); /* Hidden by default on small screens */
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar.open {
+  transform: translateX(0); /* Visible when open */
+}
+
+/* Media query for larger screens: sidebar always visible */
+@media (min-width: 768px) {
+  .sidebar {
+    transform: translateX(0); /* Always visible on larger screens */
+  }
+}
+
+/* Logo or Header */
+.sidebar-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.sidebar-header h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--neon-blue);
+  margin: 0;
+}
+
+/* Navigation List */
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  /* flex-grow: 1; */ /* Removed to prevent pushing footer to the absolute bottom */
+}
+
+.nav-item {
+  margin-bottom: 1rem;
+}
+
+/* Navigation Links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  color: var(--light-grey);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background-color: transparent; /* Ensure default is transparent */
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* A subtle light background on hover */
+  color: #fff;
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.3); /* Add a subtle glow on hover */
+}
+
+/* Active Navigation Link */
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.15); /* Slightly more prominent for active */
+  color: var(--neon-blue);
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.5); /* More prominent glow for active */
+}
+
+/* Icon styling (if you add icons later) */
+.nav-icon {
+  margin-right: 1rem;
+  font-size: 1.2rem;
+}
+
+/* Sidebar Footer for Logout */
+.sidebar-footer {
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid var(--card-border);
+  margin-top: 3rem; /* Added to create space */
+  padding-bottom: 2rem; /* Added for space at the bottom */
+}
+
+.logout-link {
+  background-color: transparent;
+  justify-content: center;
+}
+
+.logout-link:hover {
+  background-color: #943126; /* Dark Red */
+  color: #fff;
+}
